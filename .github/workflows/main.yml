@@ -19,13 +19,16 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
 
-      - run: bun install
+      - name: Install dependencies
+        run: cd "My Portfolio" && bun install
 
-      - run: bun run build
+      - name: Build project
+        run: cd "My Portfolio" && bun run build
 
-      - uses: actions/upload-pages-artifact@v3
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./My Portfolio/dist
 
   deploy:
     needs: build
@@ -34,5 +37,11 @@ jobs:
     environment:
       name: github-pages
 
+    permissions:
+      pages: write
+      id-token: write
+
     steps:
-      - uses: actions/deploy-pages@v4
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
